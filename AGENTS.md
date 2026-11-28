@@ -40,7 +40,7 @@ Without the server, use https://docs.thinkgeo.com and the HowDoI sample reposito
 
 ## Platform notes
 
-- **Blazor:** `LayerOverlay` (server-side drawing) works only in Blazor Server.   WebAssembly and Hybrid support only client-drawn overlays such as `VectorTileOverlay` and `WmtsTileOverlay`.
+- **Blazor:** on ThinkGeo 15 the browser draws the map; put your own data in a `VectorTileOverlay` as `FeatureSources` (keyed by the style's `"source-layer"` names) with `StyleJson` or a `MapStyle`.   It works on Blazor Server and WebAssembly; in WebAssembly the app downloads its files first, and native formats (GDAL, CAD, File Geodatabase) and database servers stay on a server.   Call `RedrawAsync` only after `await map.WhenReady`.   On ThinkGeo 14, `LayerOverlay` (server-side drawing) works only in Blazor Server; WebAssembly and Hybrid support only client-drawn overlays such as `VectorTileOverlay` and `WmtsTileOverlay`.
 - **Cloud basemap:** on ThinkGeo 15, desktop and MAUI use `ThinkGeoVectorTileOverlay` with a Cloud `ApiKey` and `StyleUri = ThinkGeoVectorStyles.Light` (or `.Dark`); WPF can also use the GPU basemap, `MapView.Basemap = new GpuBasemap(...)`, for tilt and 3D.   ThinkGeo 14 uses `ThinkGeoCloudVectorMapsOverlay` (MAUI: `ThinkGeoVectorOverlay`) with a ClientId and ClientSecret; those classes are obsolete in 15.
 - **MAUI:** on ThinkGeo 14 the basemap classes are `ThinkGeoVectorOverlay` and `ThinkGeoRasterOverlay`, taps use `SingleTap` with `ToWorldCoordinate`, and data files must be copied to `FileSystem.Current.AppDataDirectory` (Android asset streams aren't seekable files).
 - **WebAPI:** each tile request draws a `{z}/{x}/{y}` tile on the server; use `WebApiExtentHelper.GetBoundingBoxForXyz` and keep data in EPSG:3857 or convert it.

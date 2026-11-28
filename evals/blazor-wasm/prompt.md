@@ -1,5 +1,5 @@
 ---
-description: "Test case 17: user wants Blazor WebAssembly with their own shapefile layers. LayerOverlay isn't supported in WebAssembly."
+description: "Test case 17: user wants Blazor WebAssembly with their own shapefiles and a SQL Server layer. In ThinkGeo 15 the shapefiles work in the browser once downloaded; SQL Server needs a server."
 tags: [full, architecture, blazor]
 max_turns: 20
 timeout_seconds: 600

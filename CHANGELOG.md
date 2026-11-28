@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+ThinkGeo 15 Blazor.   `thinkgeo-blazor` described the ThinkGeo 14 model only: ThinkGeo layers drawn on the server, WebAssembly unable to show the user's own data, and `VectorTileOverlay` taking only a style.   In ThinkGeo 15 the browser draws the map and `VectorTileOverlay` cuts the app's `FeatureSources` into vector tiles, on Blazor Server and on WebAssembly.   The ThinkGeo 14 material is kept, labeled.
+
+Changed:
+- `thinkgeo-blazor`: where the code runs in each render mode and what WebAssembly can't do (native formats, database servers, secrets, CORS); a ThinkGeo 15 map page with `VectorTileOverlay`, `FeatureSources` and a click that highlights through a second source instance (the overlay owns its sources), next to the classic `LayerOverlay` page; parameter changes versus `RedrawAsync`; `WhenReady` before redrawing; markers through `SimpleMarkerOverlay.Markers` and popups in an `@if`; the current sample names.   The ThinkGeo 15 page was run with `ThinkGeo.UI.Blazor` 15.1.0-beta036 in Chrome against a State Plane shapefile.
+- `AGENTS.md`: the Blazor rule for both versions.
+- `evals/blazor-page`: the rubric accepts the ThinkGeo 15 `VectorTileOverlay` page as well as the classic one.   `evals/blazor-wasm`: on ThinkGeo 15 the shapefiles do work in WebAssembly; SQL Server and its credentials need a server.
+
 ThinkGeo 15 licensing.   ThinkGeo 15 replaces Product Center and runtime license files with a personal license key per developer, checked at build time.   Every skill that covers licensing now checks the project's ThinkGeo version and gives the matching instructions; the ThinkGeo 14 material is kept, labeled "ThinkGeo 14 and earlier".
 
 Added:
